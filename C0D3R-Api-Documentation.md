@@ -4,7 +4,7 @@ All endpoints require an AUTH token in the `Authorization` header, you can acqui
 
 Instructions to run bot locally are available in the [readme](https://github.com/garageScript/c0d3r).
 
-Details about the bot's design and arcitecture are available in this [design doc](https://github.com/garageScript/c0d3-app/issues/1)
+Details about the bot's design and arcitecture are available in this [design doc](https://github.com/garageScript/c0d3r/issues/3)
 
 ## The following endpoints are available
 
