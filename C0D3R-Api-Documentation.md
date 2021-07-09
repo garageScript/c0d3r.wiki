@@ -79,6 +79,7 @@ The following endpoints are available
 | Endpoint    | Description |
 | ----------- | ----------- |
 | [`POST` /api/messages/channel/:channelId](#post-apimessageschannelchannelid)   | Sends a message to a channel |
+| [`POST` /api/messages/lessonChannel/:lessonId](#post-apimessageslessonchannellessonid)   | Sends a message to a lesson channel by lesson id |
 | [`POST` /api/messages/direct/:userId](#post-apimessagesdirectuserid)   | Sends a direct message to a user |
 | [`POST` /api/submissions/notifications/](#post-apisubmissionsnotifications) | Sends a notification for a new submission |
 
@@ -124,6 +125,64 @@ curl 'https://c0d3r.c0d3.com/api/messages/channel/CHANNEL_ID' \
 
 ```javascript
 fetch('https://c0d3r.c0d3.com/api/messages/channel/CHANNEL_ID', { 
+  method: 'post', 
+  headers: new Headers({
+    'Authorization': 'Bearer AUTH_TOKEN', 
+    'Content-Type': 'application/json'
+  }), 
+  body: JSON.stringify({
+    message: 'YOUR MESSAGE',
+    embed: {
+	color: 0x0099ff,
+	title: 'A title',
+	description: 'Some description',
+    }
+  })
+});
+```
+
+***
+
+- ### `POST` /api/messages/lessonChannel/:lessonId
+
+Sends a message to a channel for a lesson by the id of the lesson.
+
+Takes a lessonId as the url param and details of the message as json.
+
+[`Validation Schema`](https://github.com/garageScript/c0d3r/blob/main/src/api/zodSchemas/ChannelMessage.ts)
+
+*Request body*
+
+| Field       | Type        | Description |
+| ----------- | ----------- | ----------- |
+| `message`   | string      | The content of the message |
+| `embed`     | [MessageEmbed](https://discordjs.guide/popular-topics/embeds.html#using-an-embed-object) Optional | A discord message embed |
+
+*Response*
+
+*Status:* `201 Created`
+
+*Body*
+
+| Field       | Type        | Description |
+| ----------- | ----------- | ----------- |
+| `id`        | string      | The id of the sent message |
+
+Examples
+
+`cURL`
+
+```shell
+curl 'https://c0d3r.c0d3.com/api/messages/channel/LESSON_ID' \
+  -H 'authorization: Bearer AUTH_TOKEN' \
+  -H 'content-type: application/json' \
+  --data-raw '{"message":"YOUR MESSAGE","embed":{"color":39423,"title":"A title","description":"Some description"}}'
+```
+
+`JavaScript`
+
+```javascript
+fetch('https://c0d3r.c0d3.com/api/messages/channel/LESSON_ID', { 
   method: 'post', 
   headers: new Headers({
     'Authorization': 'Bearer AUTH_TOKEN', 
