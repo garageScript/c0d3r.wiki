@@ -273,6 +273,7 @@ Takes details of the submission as json.
 | ---------------- | ----------- | ----------- |
 | `idType`         | `C0D3` OR `DISCORD` | Whether the supplied id is a c0d3 username or a discord id |
 | `id`             | string      | Id of the submitter, a c0d3 username or a discord id |
+| `notificationLessonId` | string| Id of the lesson to send the notification to |
 | `lessonId`       | string      | Id of the lesson the challenge submissions |
 | `challengeTitle` | string      | Title of the challenge the submission was made for |
 
@@ -294,7 +295,7 @@ Examples
 curl 'https://c0d3r.c0d3.com/api/submissions/notifications' \
   -H 'authorization: Bearer AUTH_TOKEN' \
   -H 'content-type: application/json' \
-  --data-raw '{"idType":"C0D3 OR DISCORD","id":"Student id","lessonId":"Id of the lesson","challengeTitle":"Title of challenge"}'
+  --data-raw '{"idType":"C0D3 OR DISCORD","id":"Student id","notificationLessonId":"Next lesson id","lessonId":"Id of the lesson","challengeTitle":"Title of challenge"}'
 ```
 
 `JavaScript`
@@ -309,6 +310,7 @@ fetch('https://c0d3r.c0d3.com/api/submissions/notifications', {
   body: JSON.stringify({
     idType: 'C0D3 OR DISCORD',
     id: 'Student id',
+    notificationLessonId: 'Next lesson id',
     lessonId: 'Id of the lesson',
     challengeTitle: 'Title of challenge',
   })
